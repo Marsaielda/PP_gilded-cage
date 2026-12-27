@@ -1,0 +1,165 @@
+[gd_scene load_steps=23 format=3 uid="uid://cfmj7y1nwhon3"]
+
+[ext_resource type="Texture2D" uid="uid://dgbp53m0h7wa3" path="res://Assets/Sprites/PlayerCharacter/top-right empty thought bubble sprite sheet.png" id="1_8aax5"]
+[ext_resource type="Script" uid="uid://dfm03mw34tubg" path="res://Scenes/thought_bubble.gd" id="1_ep6sl"]
+[ext_resource type="Texture2D" uid="uid://lfodbpsb72rf" path="res://Assets/Sprites/PlayerCharacter/Thought bubble berry.png" id="2_facaj"]
+[ext_resource type="Texture2D" uid="uid://2jac586i24tm" path="res://Assets/Sprites/PlayerCharacter/Thought bubble bench2.png" id="3_0sugs"]
+[ext_resource type="Texture2D" uid="uid://d3k0bk7rruopp" path="res://Assets/Sprites/PlayerCharacter/Thought bubble bed.png" id="3_qg7t7"]
+[ext_resource type="Texture2D" uid="uid://dnexqia0fcdt0" path="res://Assets/Sprites/PlayerCharacter/Thought bubble bucket drop.png" id="4_0sugs"]
+[ext_resource type="Texture2D" uid="uid://ct5bn4kkh6v4s" path="res://Assets/Sprites/PlayerCharacter/Thought bubble bucket.png" id="4_1qfnk"]
+[ext_resource type="Texture2D" uid="uid://o6eycusibxq4" path="res://Assets/Sprites/PlayerCharacter/Thought bubble questionmark.png" id="4_txpam"]
+[ext_resource type="Texture2D" uid="uid://b3uctgdrcqp6b" path="res://Assets/Sprites/PlayerCharacter/Thought bubble plant.png" id="6_ms7b7"]
+[ext_resource type="Texture2D" uid="uid://lx3r1m2j6lu" path="res://Assets/Sprites/PlayerCharacter/Thought bubble no water drop.png" id="6_qg7t7"]
+[ext_resource type="Texture2D" uid="uid://dpty04n1wv716" path="res://Assets/Sprites/PlayerCharacter/Thought bubble water drop.png" id="8_0sugs"]
+[ext_resource type="AudioStream" uid="uid://bx0bhibe0j08e" path="res://Assets/Audio/ThoughtBubble.wav" id="12_ghdjr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_facaj"]
+atlas = ExtResource("1_8aax5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep6sl"]
+atlas = ExtResource("1_8aax5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qjm0"]
+atlas = ExtResource("1_8aax5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txpam"]
+atlas = ExtResource("1_8aax5")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ie84"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_facaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ep6sl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qjm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txpam")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg7t7"]
+atlas = ExtResource("3_0sugs")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qfnk"]
+atlas = ExtResource("4_0sugs")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjlrb"]
+atlas = ExtResource("6_ms7b7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lk1k"]
+atlas = ExtResource("4_txpam")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8aax5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qg7t7")
+}],
+"loop": true,
+"name": &"bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qg7t7")
+}],
+"loop": true,
+"name": &"bench",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qfnk")
+}],
+"loop": true,
+"name": &"drop_can",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_facaj")
+}],
+"loop": true,
+"name": &"fruit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_qg7t7")
+}],
+"loop": true,
+"name": &"no_water_drop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjlrb")
+}],
+"loop": true,
+"name": &"plant",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lk1k")
+}],
+"loop": true,
+"name": &"question_mark",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1qfnk")
+}],
+"loop": true,
+"name": &"water_can",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_0sugs")
+}],
+"loop": true,
+"name": &"water_drop",
+"speed": 5.0
+}]
+
+[node name="thought" type="Node2D"]
+z_index = 100
+script = ExtResource("1_ep6sl")
+
+[node name="bubble" type="AnimatedSprite2D" parent="."]
+position = Vector2(30, 6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_4ie84")
+
+[node name="info" type="AnimatedSprite2D" parent="."]
+position = Vector2(41, -7)
+sprite_frames = SubResource("SpriteFrames_8aax5")
+animation = &"bed"
+
+[node name="bubble_timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="pop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_ghdjr")
+bus = &"Pop"
+
+[connection signal="animation_finished" from="bubble" to="." method="_on_bubble_animation_finished"]
+[connection signal="timeout" from="bubble_timer" to="." method="_on_timer_timeout"]

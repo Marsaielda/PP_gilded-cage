@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://c28f7qibn2hat"]
+
+[ext_resource type="Script" uid="uid://xdq0ettafyg0" path="res://Scripts/house.gd" id="1_3jr7h"]
+[ext_resource type="Texture2D" uid="uid://1sa014ctna2a" path="res://Assets/Sprites/Items_and_Interactibles/1,0 House background.png" id="1_n87ef"]
+[ext_resource type="Texture2D" uid="uid://db03wmpd7ke8w" path="res://Assets/Sprites/Items_and_Interactibles/WIP/House and interior/house forground walls.png" id="3_iqtyj"]
+[ext_resource type="Texture2D" uid="uid://d0pvggo7m43gl" path="res://Assets/Sprites/Items_and_Interactibles/WIP/House and interior/house forground roof.png" id="4_xi0mm"]
+[ext_resource type="PackedScene" uid="uid://cta5jgsws04p1" path="res://Scenes/water_can.tscn" id="5_xi0mm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bu6dc"]
+atlas = ExtResource("3_iqtyj")
+region = Rect2(0, 0, 288, 288)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqtyj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bu6dc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqtyj"]
+atlas = ExtResource("1_n87ef")
+region = Rect2(0, 0, 288, 288)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n87ef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqtyj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3jqw"]
+atlas = ExtResource("4_xi0mm")
+region = Rect2(0, 0, 288, 288)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gau5j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3jqw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="house" type="Area2D"]
+script = ExtResource("1_3jr7h")
+
+[node name="walls" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 7)
+sprite_frames = SubResource("SpriteFrames_iqtyj")
+
+[node name="floor" type="AnimatedSprite2D" parent="."]
+z_index = -3
+position = Vector2(0, 7)
+sprite_frames = SubResource("SpriteFrames_n87ef")
+
+[node name="roof" type="AnimatedSprite2D" parent="."]
+z_index = 10
+position = Vector2(0, 7)
+sprite_frames = SubResource("SpriteFrames_gau5j")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(104, -34, -72, -66, -81, -39, -113, -3, -126, 36, -127, 81, -123, 97, -104, 100, -89, 104, -76, 114, -41, 123, 20, 125, 74, 124, 98, 119, 111, 114, 133, 103, 138, 63, 135, 27, 125, 4)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-94, 70, -96, 89, -84, 112, -107, 110, -120, 103, -122, 85, -117, 60, -109, 45, -102, 19, -89, -8, -70, -23, -42, -35, 53, -26, 93, 4, 118, 28, 129, 74, 131, 107, 99, 127, 80, 123, 108, 95, 111, 70, 63, 56, -9, 52, -64, 62)
+
+[node name="water_can" parent="." instance=ExtResource("5_xi0mm")]
+z_index = 0
+position = Vector2(104, 126)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

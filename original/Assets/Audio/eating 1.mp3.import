@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cybehjn6fuyal"
+path="res://.godot/imported/eating 1.mp3-352350548817ee4c6b1dd247da8e81b3.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/eating 1.mp3"
+dest_files=["res://.godot/imported/eating 1.mp3-352350548817ee4c6b1dd247da8e81b3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

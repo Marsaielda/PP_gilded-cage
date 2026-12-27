@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cetmcmjf5xwx6"
+path="res://.godot/imported/Watering can.mp3-2d82eabe66e0560596d36102af710230.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Watering can.mp3"
+dest_files=["res://.godot/imported/Watering can.mp3-2d82eabe66e0560596d36102af710230.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

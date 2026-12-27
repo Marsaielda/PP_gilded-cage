@@ -1,0 +1,15 @@
+# Godot 4 cache and imports (regenerated when a project is opened)
+.godot/
+/android/
+
+# Exports (web builds are added on purpose later, if we publish them from here)
+*.exe
+*.pck
+/build/
+
+# Claude Code session files
+.claude/
+
+# OS clutter
+.DS_Store
+Thumbs.db

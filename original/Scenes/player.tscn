@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://d0c75cj2hajel"]
+
+[ext_resource type="Script" uid="uid://xix3np0tux1x" path="res://Scripts/player.gd" id="1_6t5aa"]
+[ext_resource type="SpriteFrames" uid="uid://c25oyk5tx5hkq" path="res://SpriteFrames/idle_back.tres" id="2_3smsa"]
+[ext_resource type="SpriteFrames" uid="uid://brq5ad3aqw3wg" path="res://SpriteFrames/move_fairy.tres" id="3_3smsa"]
+[ext_resource type="SpriteFrames" uid="uid://0gr2i01fmjw3" path="res://SpriteFrames/idle_wings.tres" id="4_3smsa"]
+[ext_resource type="Texture2D" uid="uid://bimv41cdcill0" path="res://Assets/Sprites/PlayerCharacter/Shadow_Up_Down.png" id="4_vgqql"]
+[ext_resource type="SpriteFrames" uid="uid://bltxa18aqoko4" path="res://SpriteFrames/idle_front.tres" id="5_8erm5"]
+[ext_resource type="PackedScene" uid="uid://cfmj7y1nwhon3" path="res://Scenes/thought_bubble.tscn" id="5_fkybt"]
+[ext_resource type="AudioStream" uid="uid://cbt58umx0fk8v" path="res://Assets/Audio/Eating.wav" id="8_8erm5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
+radius = 9.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fkybt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_vgqql")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="fairy" type="CharacterBody2D"]
+script = ExtResource("1_6t5aa")
+
+[node name="body_parts" type="Node2D" parent="."]
+
+[node name="back_arms" type="AnimatedSprite2D" parent="body_parts"]
+z_index = 1
+sprite_frames = ExtResource("2_3smsa")
+animation = &"right"
+
+[node name="body" type="AnimatedSprite2D" parent="body_parts"]
+z_index = 1
+sprite_frames = ExtResource("3_3smsa")
+animation = &"down"
+
+[node name="wings" type="AnimatedSprite2D" parent="body_parts"]
+sprite_frames = ExtResource("4_3smsa")
+animation = &"side"
+
+[node name="front_arms" type="AnimatedSprite2D" parent="body_parts"]
+z_index = 4
+sprite_frames = ExtResource("5_8erm5")
+animation = &"eating_fruit"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 31)
+shape = SubResource("CircleShape2D_i3pqv")
+
+[node name="shadow" type="AnimatedSprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.5764706)
+position = Vector2(0, 34)
+sprite_frames = SubResource("SpriteFrames_fkybt")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.3
+one_shot = true
+
+[node name="thought" parent="." instance=ExtResource("5_fkybt")]
+position = Vector2(3, -31)
+
+[node name="eating" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_8erm5")
+bus = &"Eating"
+
+[connection signal="animation_finished" from="body_parts/body" to="." method="_on_body_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

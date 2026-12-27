@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://do1vtnt6uwdjj"]
+
+[ext_resource type="Texture2D" uid="uid://bw4axtnpjva07" path="res://Assets/Sprites/Flora/WIP/64x64 Bush 3.png" id="1_qrcxr"]
+[ext_resource type="Script" uid="uid://ihqumhe4ii3e" path="res://Scripts/dynamic_bush.gd" id="1_t58ec"]
+[ext_resource type="Texture2D" uid="uid://2c3pcd06w4ck" path="res://Assets/Sprites/Flora/WIP/Flowers_32x32.png" id="3_obarw"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_obarw"]
+texture = ExtResource("1_qrcxr")
+0:0/size_in_atlas = Vector2i(4, 4)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_arxib"]
+texture = ExtResource("3_obarw")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/z_index = 1
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+2:0/0/z_index = 1
+4:0/size_in_atlas = Vector2i(2, 2)
+4:0/0 = 0
+4:0/0/z_index = 1
+
+[sub_resource type="TileSet" id="TileSet_arxib"]
+sources/0 = SubResource("TileSetAtlasSource_obarw")
+sources/1 = SubResource("TileSetAtlasSource_arxib")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t58ec"]
+size = Vector2(82, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obarw"]
+size = Vector2(34, 0)
+
+[node name="dynamic_bush" type="Node2D"]
+script = ExtResource("1_t58ec")
+
+[node name="higher_z" type="TileMapLayer" parent="."]
+visible = false
+z_index = 10
+tile_map_data = PackedByteArray(0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 254, 255, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_arxib")
+
+[node name="lower_z" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray(0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 254, 255, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_arxib")
+
+[node name="Area2D" type="Area2D" parent="lower_z"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lower_z/Area2D"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_t58ec")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, 10)
+rotation = 3.1415927
+shape = SubResource("RectangleShape2D_obarw")
+one_way_collision = true
+
+[connection signal="body_entered" from="lower_z/Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="lower_z/Area2D" to="." method="_on_body_exited"]

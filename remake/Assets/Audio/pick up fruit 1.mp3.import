@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cp6awaj1p1rqe"
+path="res://.godot/imported/pick up fruit 1.mp3-76ec652e95ae55a1d052c3bce8dacab6.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/pick up fruit 1.mp3"
+dest_files=["res://.godot/imported/pick up fruit 1.mp3-76ec652e95ae55a1d052c3bce8dacab6.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

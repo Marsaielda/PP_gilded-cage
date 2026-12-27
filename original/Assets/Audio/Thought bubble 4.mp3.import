@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxilgdtf70qe1"
+path="res://.godot/imported/Thought bubble 4.mp3-93957951ffd88327a0074d45b5f2319a.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Thought bubble 4.mp3"
+dest_files=["res://.godot/imported/Thought bubble 4.mp3-93957951ffd88327a0074d45b5f2319a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

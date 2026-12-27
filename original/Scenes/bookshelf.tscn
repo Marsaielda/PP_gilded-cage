@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://doiiqlrf2svjv"]
+
+[ext_resource type="Script" uid="uid://cheywn30xh0bs" path="res://Scripts/bookshelf.gd" id="1_tgqcj"]
+[ext_resource type="Texture2D" uid="uid://dpgx7ciepjusx" path="res://Assets/Sprites/Items_and_Interactibles/1,0 House bookshelf.png" id="1_y1qin"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgqcj"]
+atlas = ExtResource("1_y1qin")
+region = Rect2(0, 0, 80, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mtf67"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgqcj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ei1oc"]
+size = Vector2(80.5, 28.500004)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y1qin"]
+size = Vector2(62, 60.455025)
+
+[node name="bookshelf" type="Area2D" groups=["interactable"]]
+z_index = -1
+script = ExtResource("1_tgqcj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mtf67")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 31)
+scale = Vector2(1, 0.99999994)
+shape = SubResource("RectangleShape2D_ei1oc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-9.536743e-07, 2.2275121)
+shape = SubResource("RectangleShape2D_y1qin")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://j85grr4hj4qx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eglsa"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_eglsa"]
+_data = [Vector2(0.2348485, 0.79775286), 0.0, 0.0, 0, 0, Vector2(0.4848485, 0.49438208), 0.0, 0.0, 0, 0, Vector2(0.75757575, 0.21348321), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_lrx72"]
+curve = SubResource("Curve_eglsa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eglsa"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(410, 200, 1)
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+color = Color(0.9468686, 0.801796, 0.28758603, 1)
+alpha_curve = SubResource("CurveTexture_lrx72")
+
+[node name="particles" type="GPUParticles2D"]
+material = SubResource("CanvasItemMaterial_eglsa")
+amount = 40
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_eglsa")
